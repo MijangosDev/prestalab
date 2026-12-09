@@ -1,0 +1,78 @@
+# PrestaLab completo en Docker: MySQL + back (Spring Boot) + front (nginx con el build de Vite).
+# Uso (desde la raíz, con el .env lleno):  docker compose up -d --build
+# Front: http://localhost:${FRONT_PORT}   Back (salud, solo local): http://localhost:${BACK_PORT}/api/salud
+# En la EC2 Jenkins le suma docker-compose.proxy.yml (sin puertos, sin MySQL propio, rutas /prestalab/).
+
+name: prestalab
+
+services:
+  mysql:
+    image: mysql:8.4
+    # Con los valores por defecto MySQL 8.4 ocupa unos 400 MB: se baja el buffer pool y se
+    # apaga performance_schema; ambos se ajustan desde el .env.
+    command:
+      - --innodb-buffer-pool-size=${MYSQL_BUFFER_POOL:-128M}
+      - --performance-schema=${MYSQL_PERFORMANCE_SCHEMA:-OFF}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en el .env}
+      MYSQL_DATABASE: ${DB_NAME:-prestalab_local}
+    volumes:
+      - datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  back:
+    build: ./back
+    image: prestalab/back:${TAG:-local}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-prestalab_local}
+      # En local es root del MySQL de este compose; en EC2, el usuario prestalab del MySQL compartido.
+      DB_USERNAME: ${DB_USERNAME:-root}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-5}
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET en el .env}
+      JWT_EXPIRACION_MINUTOS: ${JWT_EXPIRACION_MINUTOS:-480}
+      SUPERADMIN_NOMBRE: ${SUPERADMIN_NOMBRE:-Administrador}
+      SUPERADMIN_CORREO: ${SUPERADMIN_CORREO:?Falta SUPERADMIN_CORREO en el .env}
+      SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:?Falta SUPERADMIN_PASSWORD en el .env}
+      FOTOS_DIR: /app/datos/fotos
+      # Memoria de la JVM con límite fijo: sin él, la JVM tomaría una parte de la RAM de toda
+      # la instancia (3.8 GB compartidos con los otros proyectos).
+      JAVA_OPTS: ${JAVA_OPTS:--Xmx256m -XX:+UseSerialGC}
+    volumes:
+      # Fotos de los equipos: sin volumen se pierden en cada despliegue.
+      - fotos:/app/datos/fotos
+    # Solo en 127.0.0.1: salud desde la propia máquina. Desde fuera todo entra por el front.
+    ports:
+      - "127.0.0.1:${BACK_PORT:-8091}:8080"
+    restart: unless-stopped
+
+  front:
+    build:
+      context: ./front
+      args:
+        VITE_BASE: /
+        VITE_API_URL: /api
+    image: prestalab/front:${TAG:-local}
+    depends_on:
+      back:
+        condition: service_healthy
+    environment:
+      BACK_URL: http://back:8080
+    ports:
+      - "${FRONT_PORT:-8090}:80"
+    restart: unless-stopped
+
+volumes:
+  datos:
+  fotos:
