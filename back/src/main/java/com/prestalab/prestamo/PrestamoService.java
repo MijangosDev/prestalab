@@ -205,6 +205,12 @@ public class PrestamoService {
 
     // ---------------------------------------------------------------- Consulta
 
+    /** Historial completo para el SuperAdmin, con filtros opcionales. */
+    @Transactional(readOnly = true)
+    public List<PrestamoResponse> historial(EstadoPrestamo estado, Long laboratorioId) {
+        return prestamos.buscar(estado, laboratorioId).stream().map(this::respuesta).toList();
+    }
+
     /** Lo ve su solicitante, un encargado de su laboratorio o el SuperAdmin. */
     @Transactional(readOnly = true)
     public PrestamoResponse obtener(Long id, Long usuarioId, Rol rol) {

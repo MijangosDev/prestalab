@@ -94,6 +94,20 @@ class AtencionPrestamoTest extends PruebaPrestamos {
         accion(id, "aprobar", admin).andExpect(status().isOk());
     }
 
+    @Test
+    void elSuperAdminConsultaElHistorialFiltrado() throws Exception {
+        Integer id = solicitarOk(alumno, laptop1);
+        solicitarOk(alumno, laptop2);
+        accion(id, "aprobar", encargado).andExpect(status().isOk());
+        mvc.perform(get("/api/prestamos").header("Authorization", bearer(admin)))
+                .andExpect(jsonPath("$", hasSize(2)));
+        mvc.perform(get("/api/prestamos").param("estado", "APROBADO").header("Authorization", bearer(admin)))
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id").value(id));
+        mvc.perform(get("/api/prestamos").header("Authorization", bearer(encargado)))
+                .andExpect(status().isForbidden());
+    }
+
     private org.springframework.test.web.servlet.ResultActions accion(Integer id, String accion, Usuario quien)
             throws Exception {
         return mvc.perform(put("/api/prestamos/" + id + "/" + accion).header("Authorization", bearer(quien)));

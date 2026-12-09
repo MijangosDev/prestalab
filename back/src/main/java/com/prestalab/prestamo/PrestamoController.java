@@ -89,6 +89,14 @@ public class PrestamoController {
 
     // ---------------------------------------------------------------- Consulta
 
+    /** Historial de todos los préstamos: ?estado=...&laboratorioId=... */
+    @GetMapping
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    public List<PrestamoResponse> historial(@RequestParam(required = false) EstadoPrestamo estado,
+            @RequestParam(required = false) Long laboratorioId) {
+        return service.historial(estado, laboratorioId);
+    }
+
     @GetMapping("/{id}")
     public PrestamoResponse obtener(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         return service.obtener(id, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
