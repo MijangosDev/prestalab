@@ -89,7 +89,7 @@
   text-align: center;
 }
 
-.login-marca-movil {
+.login .login-marca-movil {
   display: none;
 }
 
@@ -102,7 +102,7 @@
     display: none;
   }
 
-  .login-marca-movil {
+  .login .login-marca-movil {
     display: flex;
     padding: 0;
     color: var(--primario-900);
