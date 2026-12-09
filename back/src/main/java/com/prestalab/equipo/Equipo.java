@@ -3,6 +3,8 @@ package com.prestalab.equipo;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.prestalab.categoria.Categoria;
 import com.prestalab.laboratorio.Laboratorio;
@@ -48,6 +50,7 @@ public class Equipo {
     private String foto;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
     private EstadoEquipo estado = EstadoEquipo.DISPONIBLE;
 

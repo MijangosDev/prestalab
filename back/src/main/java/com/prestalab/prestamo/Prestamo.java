@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.prestalab.equipo.Equipo;
 import com.prestalab.laboratorio.Laboratorio;
@@ -48,6 +50,7 @@ public class Prestamo {
     private Laboratorio laboratorio;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
     private EstadoPrestamo estado = EstadoPrestamo.SOLICITADO;
 

@@ -3,6 +3,8 @@ package com.prestalab.sancion;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.prestalab.prestamo.Prestamo;
 import com.prestalab.usuario.Usuario;
@@ -47,6 +49,7 @@ public class Sancion {
     private Prestamo prestamo;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
     private TipoSancion tipo;
 

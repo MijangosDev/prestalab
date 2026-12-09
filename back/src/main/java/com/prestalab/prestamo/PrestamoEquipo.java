@@ -1,5 +1,8 @@
 package com.prestalab.prestamo;
 
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
 import com.prestalab.equipo.Equipo;
 
 import jakarta.persistence.Column;
@@ -41,6 +44,7 @@ public class PrestamoEquipo {
 
     /** Se llena al registrar la devolución. */
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(length = 20)
     private EstadoDevolucion estadoDevolucion;
 }
