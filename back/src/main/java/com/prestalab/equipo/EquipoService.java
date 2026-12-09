@@ -1,10 +1,14 @@
 package com.prestalab.equipo;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Locale;
 
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.prestalab.categoria.Categoria;
 import com.prestalab.categoria.CategoriaRepository;
@@ -24,13 +28,15 @@ public class EquipoService {
     private final CategoriaRepository categorias;
     private final LaboratorioRepository laboratorios;
     private final PrestamoRepository prestamos;
+    private final AlmacenFotos fotos;
 
     public EquipoService(EquipoRepository equipos, CategoriaRepository categorias,
-            LaboratorioRepository laboratorios, PrestamoRepository prestamos) {
+            LaboratorioRepository laboratorios, PrestamoRepository prestamos, AlmacenFotos fotos) {
         this.equipos = equipos;
         this.categorias = categorias;
         this.laboratorios = laboratorios;
         this.prestamos = prestamos;
+        this.fotos = fotos;
     }
 
     /**
@@ -104,6 +110,39 @@ public class EquipoService {
                     "El equipo aparece en préstamos registrados. Cámbialo a BAJA en lugar de eliminarlo");
         }
         equipos.delete(e);
+        fotos.eliminar(e.getFoto());
+    }
+
+    /** Pone o reemplaza la foto del equipo. */
+    public EquipoResponse ponerFoto(Long id, MultipartFile archivo) {
+        Equipo e = buscar(id);
+        String anterior = e.getFoto();
+        e.setFoto(fotos.guardar(archivo));
+        fotos.eliminar(anterior);
+        return EquipoResponse.de(e);
+    }
+
+    public EquipoResponse quitarFoto(Long id) {
+        Equipo e = buscar(id);
+        fotos.eliminar(e.getFoto());
+        e.setFoto(null);
+        return EquipoResponse.de(e);
+    }
+
+    @Transactional(readOnly = true)
+    public FotoArchivo foto(Long id) {
+        Equipo e = buscar(id);
+        if (e.getFoto() == null) {
+            throw new NoEncontradoException("El equipo no tiene foto");
+        }
+        Path ruta = fotos.ruta(e.getFoto());
+        if (!Files.exists(ruta)) {
+            throw new NoEncontradoException("No se encontró el archivo de la foto");
+        }
+        return new FotoArchivo(ruta, AlmacenFotos.tipo(e.getFoto()));
+    }
+
+    public record FotoArchivo(Path ruta, MediaType tipo) {
     }
 
     Equipo buscar(Long id) {

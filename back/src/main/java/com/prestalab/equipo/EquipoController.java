@@ -1,8 +1,14 @@
 package com.prestalab.equipo;
 
+import java.time.Duration;
 import java.util.List;
 
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -16,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.prestalab.seguridad.UsuarioActual;
 import com.prestalab.usuario.Rol;
@@ -70,5 +77,31 @@ public class EquipoController {
     @PreAuthorize("hasRole('SUPERADMIN')")
     public void eliminar(@PathVariable Long id) {
         service.eliminar(id);
+    }
+
+    /** Sube o reemplaza la foto (campo "archivo": JPG, PNG o WEBP de hasta 5 MB). */
+    @PutMapping(path = "/{id}/foto", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    public EquipoResponse ponerFoto(@PathVariable Long id, @RequestParam("archivo") MultipartFile archivo) {
+        return service.ponerFoto(id, archivo);
+    }
+
+    @DeleteMapping("/{id}/foto")
+    @PreAuthorize("hasRole('SUPERADMIN')")
+    public EquipoResponse quitarFoto(@PathVariable Long id) {
+        return service.quitarFoto(id);
+    }
+
+    /**
+     * Pública para que funcione en etiquetas img (que no envían el token).
+     * La URL lleva ?v=fotoVersion, así que se puede guardar en caché mucho tiempo.
+     */
+    @GetMapping("/{id}/foto")
+    public ResponseEntity<Resource> foto(@PathVariable Long id) {
+        EquipoService.FotoArchivo foto = service.foto(id);
+        return ResponseEntity.ok()
+                .contentType(foto.tipo())
+                .cacheControl(CacheControl.maxAge(Duration.ofDays(7)).cachePublic())
+                .body(new FileSystemResource(foto.ruta()));
     }
 }
