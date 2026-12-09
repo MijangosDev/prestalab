@@ -8,12 +8,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.prestalab.config.SecurityConfig;
+import com.prestalab.seguridad.ConfigSeguridadPrueba;
 
 @WebMvcTest(SaludController.class)
-@Import(SecurityConfig.class)
+@Import(ConfigSeguridadPrueba.class)
+@ActiveProfiles("test")
 class SaludControllerTest {
 
     @Autowired
@@ -28,8 +30,15 @@ class SaludControllerTest {
     }
 
     @Test
-    void rutaProtegidaSinTokenEsRechazada() throws Exception {
+    void rutaProtegidaSinTokenRespondeNoAutorizado() throws Exception {
         mvc.perform(get("/api/equipos"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.mensaje").value("Inicia sesión para continuar"));
+    }
+
+    @Test
+    void tokenFalsoEsRechazado() throws Exception {
+        mvc.perform(get("/api/equipos").header("Authorization", "Bearer token.falso.123"))
+                .andExpect(status().isUnauthorized());
     }
 }
