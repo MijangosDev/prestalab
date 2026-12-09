@@ -1,0 +1,21 @@
+# Variables de entorno (nunca al repo)
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+back/target/
+*.class
+*.log
+
+# Node / Vite
+node_modules/
+front/dist/
+*.local
+
+# IDE y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
