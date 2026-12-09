@@ -881,6 +881,10 @@ select.entrada {
 
 /* ---------------------------------------------------------------- Préstamos */
 
+.celda-texto {
+  min-width: 220px;
+}
+
 .sin-cortes {
   white-space: nowrap;
 }
