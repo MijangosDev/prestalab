@@ -89,7 +89,7 @@ public class PrestamoService {
 
     @Transactional(readOnly = true)
     public List<PrestamoResponse> mios(Long solicitanteId) {
-        return prestamos.findBySolicitanteIdOrderByFechaSolicitudDesc(solicitanteId).stream()
+        return prestamos.findBySolicitanteIdOrderByFechaSolicitudDescIdDesc(solicitanteId).stream()
                 .map(this::respuesta).toList();
     }
 

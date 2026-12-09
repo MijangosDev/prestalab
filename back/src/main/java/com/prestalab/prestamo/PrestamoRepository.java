@@ -11,7 +11,7 @@ import org.springframework.data.repository.query.Param;
 public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
 
     /** "Mis préstamos" del solicitante. */
-    List<Prestamo> findBySolicitanteIdOrderByFechaSolicitudDesc(Long solicitanteId);
+    List<Prestamo> findBySolicitanteIdOrderByFechaSolicitudDescIdDesc(Long solicitanteId);
 
     /** Bandeja del encargado: préstamos de sus laboratorios en ciertos estados. */
     List<Prestamo> findByLaboratorioIdInAndEstadoInOrderByFechaDevolucionLimiteAsc(
@@ -24,7 +24,7 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
             select p from Prestamo p
             where (:estado is null or p.estado = :estado)
               and (:laboratorioId is null or p.laboratorio.id = :laboratorioId)
-            order by p.fechaSolicitud desc
+            order by p.fechaSolicitud desc, p.id desc
             """)
     List<Prestamo> buscar(@Param("estado") EstadoPrestamo estado, @Param("laboratorioId") Long laboratorioId);
 
