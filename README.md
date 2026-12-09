@@ -14,6 +14,24 @@ front/   Aplicación web (React + Vite, PWA)
 docs/    Documentación del proyecto
 ```
 
+## Correr en local
+
+Requisitos: Java 21, Node 22 y MySQL (o MariaDB) en el puerto 3306.
+
+```bash
+# 1. Back: copia back/.env.example a back/.env y llena tus datos
+cd back
+./mvnw spring-boot:run          # http://localhost:8080/api/salud
+
+# 2. Front (en otra terminal)
+cd front
+npm install
+npm run dev                     # http://localhost:5173
+```
+
+El back crea la base y el SuperAdmin inicial (datos de `SUPERADMIN_*` en `back/.env`) la
+primera vez que arranca. Pruebas del back: `cd back && ./mvnw test`.
+
 ## Documentación
 
 - [Alcance del proyecto](docs/ALCANCE.md)
