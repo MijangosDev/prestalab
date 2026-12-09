@@ -17,6 +17,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.prestalab.auth.DemasiadosIntentosException;
@@ -44,6 +46,21 @@ public class ManejadorErrores {
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     ResponseEntity<ErrorRespuesta> tipoInvalido(MethodArgumentTypeMismatchException ex) {
         return error(HttpStatus.BAD_REQUEST, "Valor no válido para '" + ex.getName() + "'");
+    }
+
+    @ExceptionHandler(SolicitudInvalidaException.class)
+    ResponseEntity<ErrorRespuesta> solicitudInvalida(SolicitudInvalidaException ex) {
+        return error(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    ResponseEntity<ErrorRespuesta> faltaArchivo(MissingServletRequestPartException ex) {
+        return error(HttpStatus.BAD_REQUEST, "Falta el archivo '" + ex.getRequestPartName() + "'");
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    ResponseEntity<ErrorRespuesta> archivoGrande(MaxUploadSizeExceededException ex) {
+        return error(HttpStatus.CONTENT_TOO_LARGE, "El archivo es demasiado grande (máximo 5 MB)");
     }
 
     @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
