@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -48,6 +49,35 @@ public class PrestamoController {
     @PreAuthorize("hasRole('SOLICITANTE')")
     public PrestamoResponse cancelar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
         return service.cancelar(id, UsuarioActual.id(jwt));
+    }
+
+    // ---------------------------------------------------------------- Encargado
+
+    /** Préstamos por atender; ?estado=SOLICITADO&estado=APROBADO... (sin estado: los abiertos). */
+    @GetMapping("/bandeja")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public List<PrestamoResponse> bandeja(@RequestParam(required = false) List<EstadoPrestamo> estado,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.bandeja(UsuarioActual.id(jwt), UsuarioActual.rol(jwt), estado);
+    }
+
+    @PutMapping("/{id}/aprobar")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public PrestamoResponse aprobar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        return service.aprobar(id, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
+    }
+
+    @PutMapping("/{id}/rechazar")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public PrestamoResponse rechazar(@PathVariable Long id, @Valid @RequestBody RechazoRequest datos,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.rechazar(id, datos, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
+    }
+
+    @PutMapping("/{id}/entregar")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public PrestamoResponse entregar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
+        return service.entregar(id, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
     }
 
     // ---------------------------------------------------------------- Consulta

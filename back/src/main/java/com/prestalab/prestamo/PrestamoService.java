@@ -2,6 +2,7 @@ package com.prestalab.prestamo;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -17,6 +18,7 @@ import com.prestalab.equipo.Equipo;
 import com.prestalab.equipo.EquipoRepository;
 import com.prestalab.equipo.EstadoEquipo;
 import com.prestalab.laboratorio.Laboratorio;
+import com.prestalab.laboratorio.LaboratorioRepository;
 import com.prestalab.sancion.SancionRepository;
 import com.prestalab.usuario.Rol;
 import com.prestalab.usuario.Usuario;
@@ -29,14 +31,16 @@ public class PrestamoService {
     private final PrestamoRepository prestamos;
     private final EquipoRepository equipos;
     private final UsuarioRepository usuarios;
+    private final LaboratorioRepository laboratorios;
     private final SancionRepository sanciones;
     private final Clock reloj;
 
     public PrestamoService(PrestamoRepository prestamos, EquipoRepository equipos, UsuarioRepository usuarios,
-            SancionRepository sanciones, Clock reloj) {
+            LaboratorioRepository laboratorios, SancionRepository sanciones, Clock reloj) {
         this.prestamos = prestamos;
         this.equipos = equipos;
         this.usuarios = usuarios;
+        this.laboratorios = laboratorios;
         this.sanciones = sanciones;
         this.reloj = reloj;
     }
@@ -97,6 +101,70 @@ public class PrestamoService {
         return respuesta(p);
     }
 
+    // ---------------------------------------------------------------- Encargado
+
+    /**
+     * Préstamos por atender. El encargado ve los de sus laboratorios; el SuperAdmin, todos.
+     * Sin estados, se muestran los abiertos (solicitados, aprobados, entregados y vencidos).
+     */
+    @Transactional(readOnly = true)
+    public List<PrestamoResponse> bandeja(Long usuarioId, Rol rol, Collection<EstadoPrestamo> estados) {
+        Collection<EstadoPrestamo> filtro = estados == null || estados.isEmpty() ? ReglasPrestamo.ABIERTOS : estados;
+        List<Prestamo> lista;
+        if (rol == Rol.SUPERADMIN) {
+            lista = prestamos.findByEstadoInOrderByFechaDevolucionLimiteAsc(filtro);
+        } else {
+            List<Long> labs = laboratorios.findByEncargados_IdOrderByNombreAsc(usuarioId).stream()
+                    .map(Laboratorio::getId).toList();
+            lista = labs.isEmpty() ? List.of()
+                    : prestamos.findByLaboratorioIdInAndEstadoInOrderByFechaDevolucionLimiteAsc(labs, filtro);
+        }
+        return lista.stream().map(this::respuesta).toList();
+    }
+
+    public PrestamoResponse aprobar(Long id, Long usuarioId, Rol rol) {
+        Prestamo p = buscarParaAtender(id, usuarioId, rol);
+        exigirEstado(p, EnumSet.of(EstadoPrestamo.SOLICITADO), "aprobar");
+        Instant ahora = reloj.instant();
+        exigirFechaVigente(p, ahora);
+        if (sanciones.existsByUsuarioIdAndActivaTrueAndFechaFinAfter(p.getSolicitante().getId(), ahora)) {
+            throw new ConflictoException("El solicitante tiene una sanción vigente");
+        }
+        exigirEquiposDisponibles(p);
+        List<Long> ids = p.getEquipos().stream().map(pe -> pe.getEquipo().getId()).toList();
+        if (prestamos.algunoApartado(ids, p.getId())) {
+            throw new ConflictoException("Alguno de los equipos ya está apartado en otro préstamo aprobado");
+        }
+        p.setEstado(EstadoPrestamo.APROBADO);
+        p.setAtendidoPor(usuarios.getReferenceById(usuarioId));
+        return respuesta(p);
+    }
+
+    public PrestamoResponse rechazar(Long id, RechazoRequest datos, Long usuarioId, Rol rol) {
+        Prestamo p = buscarParaAtender(id, usuarioId, rol);
+        exigirEstado(p, EnumSet.of(EstadoPrestamo.SOLICITADO, EstadoPrestamo.APROBADO), "rechazar");
+        p.setEstado(EstadoPrestamo.RECHAZADO);
+        p.setObservaciones(Textos.limpio(datos.motivo()));
+        p.setAtendidoPor(usuarios.getReferenceById(usuarioId));
+        return respuesta(p);
+    }
+
+    /** El solicitante recoge el equipo: los equipos pasan a PRESTADO. */
+    public PrestamoResponse entregar(Long id, Long usuarioId, Rol rol) {
+        Prestamo p = buscarParaAtender(id, usuarioId, rol);
+        exigirEstado(p, EnumSet.of(EstadoPrestamo.APROBADO), "entregar");
+        Instant ahora = reloj.instant();
+        exigirFechaVigente(p, ahora);
+        exigirEquiposDisponibles(p);
+        p.getEquipos().forEach(pe -> pe.getEquipo().setEstado(EstadoEquipo.PRESTADO));
+        p.setEstado(EstadoPrestamo.ENTREGADO);
+        p.setFechaEntrega(ahora);
+        if (p.getAtendidoPor() == null) {
+            p.setAtendidoPor(usuarios.getReferenceById(usuarioId));
+        }
+        return respuesta(p);
+    }
+
     // ---------------------------------------------------------------- Consulta
 
     /** Lo ve su solicitante, un encargado de su laboratorio o el SuperAdmin. */
@@ -132,6 +200,29 @@ public class PrestamoService {
         }
         if (limite.isAfter(ahora.plus(ReglasPrestamo.PLAZO_MAXIMO))) {
             throw new SolicitudInvalidaException("El préstamo no puede durar más de 14 días");
+        }
+    }
+
+    /** El encargado solo atiende préstamos de sus laboratorios; el SuperAdmin, cualquiera. */
+    private Prestamo buscarParaAtender(Long id, Long usuarioId, Rol rol) {
+        Prestamo p = buscar(id);
+        if (rol != Rol.SUPERADMIN && !esEncargadoDe(p.getLaboratorio(), usuarioId)) {
+            throw new AccessDeniedException("El préstamo es de un laboratorio que no atiendes");
+        }
+        return p;
+    }
+
+    private static void exigirFechaVigente(Prestamo p, Instant ahora) {
+        if (!p.getFechaDevolucionLimite().isAfter(ahora)) {
+            throw new ConflictoException("La fecha de devolución ya pasó. Rechaza la solicitud");
+        }
+    }
+
+    private static void exigirEquiposDisponibles(Prestamo p) {
+        for (PrestamoEquipo pe : p.getEquipos()) {
+            if (pe.getEquipo().getEstado() != EstadoEquipo.DISPONIBLE) {
+                throw new ConflictoException("El equipo " + pe.getEquipo().getNombre() + " ya no está disponible");
+            }
         }
     }
 
