@@ -93,6 +93,34 @@ Reglas:
 - Cada 5 minutos, lo entregado que pasó su fecha límite pasa a VENCIDO, y lo solicitado o aprobado
   que nunca se entregó se cancela.
 
+## Sanciones
+
+| Método | Ruta | Quién | Descripción |
+|---|---|---|---|
+| POST | `/sanciones` | ENCARGADO, SUPERADMIN | `{prestamoId, tipo, motivo, dias}`: sanciona al solicitante del préstamo |
+| PUT | `/sanciones/{id}/levantar` | ENCARGADO, SUPERADMIN | La termina antes de tiempo |
+| GET | `/sanciones?vigentes=true` | ENCARGADO, SUPERADMIN | El encargado ve las de sus laboratorios |
+| GET | `/sanciones/mias` | SOLICITANTE | Sus sanciones |
+
+Tipos: `RETRASO`, `DANO`, `PERDIDA`. Duración de 1 a 90 días. Solo por préstamos entregados,
+vencidos o devueltos, y una sola sanción activa por préstamo. `vigente` indica que está activa y no
+ha terminado: mientras tanto, el usuario no puede pedir préstamos.
+
+## Tablero
+
+| Método | Ruta | Quién | Descripción |
+|---|---|---|---|
+| GET | `/tablero` | ENCARGADO, SUPERADMIN | Indicadores (el encargado, solo de sus laboratorios) |
+
+```json
+{ "prestamos": { "SOLICITADO": 2, "APROBADO": 0, "ENTREGADO": 1, "VENCIDO": 0, "...": 0 },
+  "equipos": { "DISPONIBLE": 10, "PRESTADO": 1, "MANTENIMIENTO": 0, "BAJA": 0 },
+  "sancionesVigentes": 0,
+  "masPedidos": [ { "id": 1, "nombre": "Laptop Dell", "numeroInventario": "LAP-001", "veces": 4 } ],
+  "porVencer": [ { "prestamoId": 7, "solicitante": "Alumno Demo", "laboratorio": "Lab Redes",
+                   "fechaDevolucionLimite": "2026-12-10T18:00:00Z" } ] }
+```
+
 ## Usuarios (solo SUPERADMIN)
 
 | Método | Ruta | Descripción |
