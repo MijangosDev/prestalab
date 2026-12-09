@@ -7,6 +7,9 @@ import Equipos from './paginas/admin/Equipos.jsx'
 import Prestamos from './paginas/admin/Prestamos.jsx'
 import Laboratorios from './paginas/admin/Laboratorios.jsx'
 import Usuarios from './paginas/admin/Usuarios.jsx'
+import Bandeja from './paginas/encargado/Bandeja.jsx'
+import EquiposEncargado from './paginas/encargado/Equipos.jsx'
+import Sanciones from './paginas/encargado/Sanciones.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
 import Proximamente from './paginas/Proximamente.jsx'
@@ -27,6 +30,10 @@ function TableroAdmin() {
   return <Tablero titulo="Tablero" descripcion="Cómo va el préstamo de equipo en todos los laboratorios." />
 }
 
+function TableroEncargado() {
+  return <Tablero titulo="Tablero" descripcion="Cómo va el préstamo de equipo en tus laboratorios." />
+}
+
 /** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
 const PAGINAS = {
   '/admin': TableroAdmin,
@@ -35,6 +42,10 @@ const PAGINAS = {
   '/admin/categorias': Categorias,
   '/admin/usuarios': Usuarios,
   '/admin/prestamos': Prestamos,
+  '/encargado': TableroEncargado,
+  '/encargado/bandeja': Bandeja,
+  '/encargado/equipos': EquiposEncargado,
+  '/encargado/sanciones': Sanciones,
 }
 
 /** Rutas de un rol: una por cada opción de su menú. */
