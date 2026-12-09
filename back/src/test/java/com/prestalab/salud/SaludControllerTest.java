@@ -1,0 +1,35 @@
+package com.prestalab.salud;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.test.web.servlet.MockMvc;
+
+import com.prestalab.config.SecurityConfig;
+
+@WebMvcTest(SaludController.class)
+@Import(SecurityConfig.class)
+class SaludControllerTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @Test
+    void saludEsPublicaYRespondeOk() throws Exception {
+        mvc.perform(get("/api/salud"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("ok"))
+                .andExpect(jsonPath("$.servicio").value("prestalab"));
+    }
+
+    @Test
+    void rutaProtegidaSinTokenEsRechazada() throws Exception {
+        mvc.perform(get("/api/equipos"))
+                .andExpect(status().isForbidden());
+    }
+}
