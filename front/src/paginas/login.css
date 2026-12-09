@@ -1,0 +1,110 @@
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.login-marca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 3rem;
+  overflow: hidden;
+  color: var(--primario-100);
+  background:
+    radial-gradient(circle at 15% 20%, rgb(94 234 212 / 25%), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgb(20 184 166 / 30%), transparent 40%),
+    linear-gradient(160deg, var(--primario-800), var(--primario-900));
+}
+
+.login-marca-contenido {
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.login-marca .marca {
+  font-size: 1.4rem;
+  padding: 0;
+}
+
+.login-marca h1 {
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.login-marca p {
+  font-size: 1.05rem;
+  color: var(--primario-100);
+}
+
+.login-beneficios {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+.login-beneficios svg {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / 10%);
+  color: var(--primario-200);
+}
+
+.login-formulario {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.login-caja {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.login-subtitulo {
+  margin-top: 0.35rem;
+  color: var(--texto-suave);
+}
+
+.login-nota {
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.login-marca-movil {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .login-marca {
+    display: none;
+  }
+
+  .login-marca-movil {
+    display: flex;
+    padding: 0;
+    color: var(--primario-900);
+  }
+}
