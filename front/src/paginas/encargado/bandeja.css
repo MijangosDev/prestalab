@@ -1,0 +1,239 @@
+/* Bandeja del encargado: pestañas por estado y tarjetas de préstamo. */
+
+.pestanas {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--borde);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.9rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--texto-suave);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  color: var(--gris-900);
+}
+
+.pestana.activa {
+  border-bottom-color: var(--primario-700);
+  color: var(--primario-800);
+}
+
+.pestana:focus-visible {
+  outline: 2px solid var(--primario-600);
+  outline-offset: -2px;
+  border-radius: var(--radio-sm);
+}
+
+.contador {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--primario-100);
+  color: var(--primario-800);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.contador-alerta {
+  background: var(--peligro-fondo);
+  color: var(--peligro);
+}
+
+.lista-prestamos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-prestamo {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.prestamo-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.prestamo-cabecera > div {
+  display: grid;
+}
+
+.prestamo-equipos {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prestamo-equipos li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.prestamo-equipos li > span:last-child {
+  display: grid;
+  font-weight: 500;
+}
+
+.prestamo-equipos .miniatura {
+  width: 38px;
+  height: 38px;
+}
+
+.prestamo-fechas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--radio);
+  background: var(--gris-50, #f7f9fa);
+}
+
+.prestamo-fechas dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.prestamo-fechas dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--gris-900);
+}
+
+.fecha-atrasada dd {
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+.prestamo-motivo {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gris-700);
+}
+
+.prestamo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borde);
+}
+
+.prestamo-acciones .boton-fantasma {
+  margin-right: auto;
+}
+
+/* Devolución: un grupo de opciones por equipo */
+
+.lista-devolucion {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-devolucion li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.lista-devolucion .celda-principal > span {
+  display: grid;
+}
+
+.opciones-devolucion {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.opcion {
+  position: relative;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--gris-300);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gris-700);
+  cursor: pointer;
+}
+
+.opcion input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcion:has(input:focus-visible) {
+  outline: 2px solid var(--primario-600);
+  outline-offset: 2px;
+}
+
+.opcion-BUENO.elegida {
+  border-color: var(--exito);
+  background: var(--exito-fondo);
+  color: var(--exito);
+}
+
+.opcion-DANADO.elegida {
+  border-color: var(--aviso);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+}
+
+.opcion-PERDIDO.elegida {
+  border-color: var(--peligro);
+  background: var(--peligro-fondo);
+  color: var(--peligro);
+}
+
+@media (max-width: 600px) {
+  .prestamo-fechas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prestamo-acciones .boton {
+    flex: 1 1 auto;
+  }
+
+  .prestamo-acciones .boton-fantasma {
+    margin-right: 0;
+  }
+}
