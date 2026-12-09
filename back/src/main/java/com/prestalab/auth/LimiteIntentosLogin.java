@@ -54,6 +54,11 @@ public class LimiteIntentosLogin {
         registros.remove(clave(correo));
     }
 
+    /** Olvida todos los registros (usado por las pruebas). */
+    void limpiar() {
+        registros.clear();
+    }
+
     private static String clave(String correo) {
         return correo == null ? "" : correo.trim().toLowerCase(Locale.ROOT);
     }
