@@ -200,6 +200,15 @@ img {
   background: #991b1b;
 }
 
+.boton-peligro-suave {
+  background: transparent;
+  color: var(--peligro);
+}
+
+.boton-peligro-suave:hover:not(:disabled) {
+  background: var(--peligro-fondo);
+}
+
 .boton-fantasma {
   background: transparent;
   color: var(--gris-600);
@@ -841,6 +850,33 @@ select.entrada {
 .miniatura svg {
   width: 20px;
   height: 20px;
+}
+
+.celda-principal .texto-mono {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.foto-vista {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-height: 280px;
+  border-radius: var(--radio-lg);
+  background: var(--gris-100);
+  color: var(--gris-400);
+  overflow: hidden;
+}
+
+.foto-vista img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.foto-vista svg {
+  width: 56px;
+  height: 56px;
 }
 
 /* ---------------------------------------------------------------- Modal */

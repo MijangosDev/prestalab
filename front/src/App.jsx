@@ -3,6 +3,7 @@ import Estructura from './componentes/Estructura.jsx'
 import RutaProtegida from './componentes/RutaProtegida.jsx'
 import Cargando from './componentes/Cargando.jsx'
 import Categorias from './paginas/admin/Categorias.jsx'
+import Equipos from './paginas/admin/Equipos.jsx'
 import Laboratorios from './paginas/admin/Laboratorios.jsx'
 import Usuarios from './paginas/admin/Usuarios.jsx'
 import Login from './paginas/Login.jsx'
@@ -22,6 +23,7 @@ function Inicio() {
 
 /** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
 const PAGINAS = {
+  '/admin/equipos': Equipos,
   '/admin/laboratorios': Laboratorios,
   '/admin/categorias': Categorias,
   '/admin/usuarios': Usuarios,
