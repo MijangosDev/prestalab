@@ -2,9 +2,15 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import Estructura from './componentes/Estructura.jsx'
 import RutaProtegida from './componentes/RutaProtegida.jsx'
 import Cargando from './componentes/Cargando.jsx'
+import Categorias from './paginas/admin/Categorias.jsx'
+import Equipos from './paginas/admin/Equipos.jsx'
+import Prestamos from './paginas/admin/Prestamos.jsx'
+import Laboratorios from './paginas/admin/Laboratorios.jsx'
+import Usuarios from './paginas/admin/Usuarios.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
 import Proximamente from './paginas/Proximamente.jsx'
+import Tablero from './paginas/Tablero.jsx'
 import { useSesion } from './sesion/contexto.js'
 import { MENU, rutaInicio } from './sesion/roles.js'
 
@@ -17,17 +23,31 @@ function Inicio() {
   return <Navigate to={usuario ? rutaInicio(usuario.rol) : '/login'} replace />
 }
 
-/** Rutas de un rol: por ahora, una pantalla provisional por cada opción del menú. */
+function TableroAdmin() {
+  return <Tablero titulo="Tablero" descripcion="Cómo va el préstamo de equipo en todos los laboratorios." />
+}
+
+/** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
+const PAGINAS = {
+  '/admin': TableroAdmin,
+  '/admin/equipos': Equipos,
+  '/admin/laboratorios': Laboratorios,
+  '/admin/categorias': Categorias,
+  '/admin/usuarios': Usuarios,
+  '/admin/prestamos': Prestamos,
+}
+
+/** Rutas de un rol: una por cada opción de su menú. */
 function rutasDe(rol) {
   return {
     element: <RutaProtegida roles={[rol]} />,
     children: [
       {
         element: <Estructura />,
-        children: MENU[rol].map(({ ruta, texto }) => ({
-          path: ruta,
-          element: <Proximamente titulo={texto} />,
-        })),
+        children: MENU[rol].map(({ ruta, texto }) => {
+          const Pagina = PAGINAS[ruta]
+          return { path: ruta, element: Pagina ? <Pagina /> : <Proximamente titulo={texto} /> }
+        }),
       },
     ],
   }

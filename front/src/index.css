@@ -200,6 +200,15 @@ img {
   background: #991b1b;
 }
 
+.boton-peligro-suave {
+  background: transparent;
+  color: var(--peligro);
+}
+
+.boton-peligro-suave:hover:not(:disabled) {
+  background: var(--peligro-fondo);
+}
+
 .boton-fantasma {
   background: transparent;
   color: var(--gris-600);
@@ -417,6 +426,17 @@ textarea.entrada {
 .insignia-BAJA {
   background: var(--peligro-fondo);
   color: var(--peligro);
+}
+
+/* Roles */
+.insignia-SUPERADMIN {
+  background: var(--primario-100);
+  color: var(--primario-800);
+}
+
+.insignia-ENCARGADO {
+  background: var(--info-fondo);
+  color: var(--info);
 }
 
 /* ---------------------------------------------------------------- Tablas */
@@ -673,6 +693,429 @@ textarea.entrada {
   color: var(--gris-400);
 }
 
+/* ---------------------------------------------------------------- Barra de herramientas y filtros */
+
+.barra-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.barra-herramientas .entrada {
+  width: auto;
+  min-width: 160px;
+  flex: 0 1 220px;
+}
+
+.barra-herramientas .buscador {
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.buscador {
+  position: relative;
+}
+
+.buscador svg {
+  position: absolute;
+  top: 50%;
+  left: 0.75rem;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--gris-400);
+  pointer-events: none;
+}
+
+.buscador .entrada {
+  width: 100%;
+  padding-left: 2.4rem;
+}
+
+select.entrada {
+  appearance: none;
+  padding-right: 2.2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7783' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 16px;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primario-700);
+}
+
+.grupo-campos {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.grupo-campos legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gris-700);
+}
+
+.lista-casillas {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  border: 1px solid var(--gris-300);
+  border-radius: var(--radio);
+}
+
+.formulario-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.formulario-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.formulario-columnas .completo {
+  grid-column: 1 / -1;
+}
+
+/* ---------------------------------------------------------------- Celdas de tabla */
+
+.acciones {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.texto-mono {
+  font-family: var(--fuente-mono);
+  font-size: 0.875rem;
+}
+
+.celda-principal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.celda-principal strong {
+  display: block;
+  font-weight: 600;
+  color: var(--gris-900);
+}
+
+.miniatura {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radio);
+  background: var(--gris-100);
+  color: var(--gris-400);
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.miniatura svg {
+  width: 20px;
+  height: 20px;
+}
+
+.celda-principal .texto-mono {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.foto-vista {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  max-height: 280px;
+  border-radius: var(--radio-lg);
+  background: var(--gris-100);
+  color: var(--gris-400);
+  overflow: hidden;
+}
+
+.foto-vista img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.foto-vista svg {
+  width: 56px;
+  height: 56px;
+}
+
+/* ---------------------------------------------------------------- Préstamos */
+
+.sin-cortes {
+  white-space: nowrap;
+}
+
+.estado-prestamo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.atrasado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--peligro);
+  white-space: nowrap;
+}
+
+.atrasado svg {
+  width: 14px;
+  height: 14px;
+}
+
+.detalle-prestamo {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.detalle-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.datos .completo {
+  grid-column: 1 / -1;
+}
+
+.datos dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.datos dd {
+  display: grid;
+  margin: 0;
+  color: var(--gris-900);
+  overflow-wrap: anywhere;
+}
+
+.detalle-subtitulo {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.lista-equipos {
+  display: grid;
+  gap: 0.75rem;
+  margin: -0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-equipos .celda-principal > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.devolucion {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.devolucion-BUENO {
+  color: var(--exito);
+}
+
+.devolucion-DANADO {
+  color: var(--aviso);
+}
+
+.devolucion-PERDIDO {
+  color: var(--peligro);
+}
+
+@media (max-width: 600px) {
+  .datos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Modal */
+
+.modal {
+  width: min(560px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra-lg);
+}
+
+.modal-chico {
+  width: min(420px, calc(100vw - 2rem));
+}
+
+.modal-grande {
+  width: min(760px, calc(100vw - 2rem));
+}
+
+.modal::backdrop {
+  background: rgb(20 26 32 / 50%);
+}
+
+.modal-caja {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2rem);
+}
+
+.modal-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.5rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.modal-cuerpo {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.modal-pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--borde);
+  background: var(--gris-50);
+  border-radius: 0 0 var(--radio-lg) var(--radio-lg);
+}
+
+/* ---------------------------------------------------------------- Avisos emergentes */
+
+.notificaciones {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: grid;
+  gap: 0.5rem;
+  width: min(380px, calc(100vw - 2rem));
+}
+
+.notificacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radio);
+  background: var(--gris-900);
+  color: #fff;
+  box-shadow: var(--sombra-lg);
+  font-size: 0.925rem;
+  animation: aparecer 0.2s ease;
+}
+
+.notificacion > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.notificacion span {
+  flex: 1;
+}
+
+.notificacion-exito > svg {
+  color: #4ade80;
+}
+
+.notificacion-error > svg {
+  color: #f87171;
+}
+
+.notificacion-info > svg {
+  color: #60a5fa;
+}
+
+.notificacion button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gris-400);
+  cursor: pointer;
+}
+
+.notificacion button svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 /* ---------------------------------------------------------------- Celular */
 
 @media (max-width: 900px) {
@@ -725,6 +1168,16 @@ textarea.entrada {
 
   h1 {
     font-size: 1.35rem;
+  }
+
+  .formulario-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-herramientas .entrada,
+  .barra-herramientas .buscador {
+    flex: 1 1 100%;
+    max-width: none;
   }
 }
 

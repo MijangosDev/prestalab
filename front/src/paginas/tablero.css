@@ -1,0 +1,226 @@
+/* Tablero: indicadores, inventario, más pedidos y por vencer. */
+
+.tablero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.tablero h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--gris-900);
+}
+
+.panel-vencer {
+  grid-column: 1 / -1;
+}
+
+/* Indicadores (stat tiles) */
+
+.indicadores {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.indicador {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+}
+
+.indicador-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.indicador-etiqueta svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gris-400);
+}
+
+.indicador-valor {
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.1;
+  color: var(--gris-900);
+}
+
+/* Estado de atención: ícono y borde, nunca solo el color del número */
+.indicador-alerta {
+  border-color: var(--peligro-fondo);
+  background: linear-gradient(var(--peligro-fondo), var(--peligro-fondo)) top / 100% 3px no-repeat, var(--superficie);
+}
+
+.indicador-alerta .indicador-etiqueta svg {
+  color: var(--peligro);
+}
+
+/* Inventario: barra segmentada fina + leyenda con números */
+
+.inventario-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  color: var(--texto-suave);
+}
+
+.segmentada {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--superficie);
+}
+
+.segmento {
+  flex-basis: 0;
+  min-width: 4px;
+}
+
+.segmento-DISPONIBLE {
+  background: var(--exito);
+}
+
+.segmento-PRESTADO {
+  background: var(--primario-600);
+}
+
+.segmento-MANTENIMIENTO {
+  background: var(--aviso);
+}
+
+.segmento-BAJA {
+  background: var(--gris-400);
+}
+
+.leyenda {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leyenda li {
+  display: grid;
+  grid-template-columns: 12px 1fr auto 3.2rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.leyenda strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.leyenda .texto-suave {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Más pedidos: barras horizontales de una serie */
+
+.barras {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barras li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.barra-nombre {
+  font-size: 0.9rem;
+  color: var(--gris-800, var(--gris-900));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barra-pista {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-right: 2.5rem;
+}
+
+.barra {
+  height: 12px;
+  min-width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--primario-600);
+}
+
+.barras li:hover .barra {
+  background: var(--primario-700);
+}
+
+.barra-valor {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gris-900);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Por vencer */
+
+.lista-vencer {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-vencer li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--borde);
+}
+
+.lista-vencer li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.lista-vencer li > div {
+  display: grid;
+}
+
+@media (max-width: 900px) {
+  .tablero {
+    grid-template-columns: 1fr;
+  }
+
+  .indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
