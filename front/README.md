@@ -1,16 +1,32 @@
-# React + Vite
+# PrestaLab: front
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web (React + Vite) de PrestaLab.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Necesita el back corriendo en `http://localhost:8080` (ver `back/`).
 
-## React Compiler
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Vite redirige las llamadas a `/api` hacia el back local, así que no hace falta CORS.
 
-## Expanding the Oxlint configuration
+## Compilar para la EC2
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+El front vive en `https://<dominio>/prestalab/`. El Dockerfile compila con:
+
+```bash
+VITE_BASE=/prestalab/ VITE_API_URL=/prestalab/api npm run build
+```
+
+`dist/index.html` debe pedir sus archivos como `/prestalab/assets/...`.
+
+## Variables (`.env.example`)
+
+| Variable | Local | EC2 |
+|---|---|---|
+| `VITE_BASE` | `/` | `/prestalab/` |
+| `VITE_API_URL` | `/api` | `/prestalab/api` |
+| `VITE_BACK_LOCAL` | `http://localhost:8080` | (no aplica) |
