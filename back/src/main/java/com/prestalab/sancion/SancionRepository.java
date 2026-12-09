@@ -11,4 +11,7 @@ public interface SancionRepository extends JpaRepository<Sancion, Long> {
     boolean existsByUsuarioIdAndActivaTrueAndFechaFinAfter(Long usuarioId, Instant ahora);
 
     List<Sancion> findByUsuarioIdOrderByFechaInicioDesc(Long usuarioId);
+
+    /** Si el usuario recibió o registró alguna sanción (para no borrar historial). */
+    boolean existsByUsuarioIdOrRegistradaPorId(Long usuarioId, Long registradaPorId);
 }
