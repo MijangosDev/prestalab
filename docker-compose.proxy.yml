@@ -1,0 +1,41 @@
+# Ajuste para EC2: se suma a docker-compose.yml cuando existe la red "proxy" (lo decide el Jenkinsfile).
+# - Ningún contenedor publica puertos en el host: desde fuera solo se entra por el nginx
+#   compartido (80/443) de ~/environment.
+# - El front entra a la red proxy con el alias <proyecto>-front (prestalab-prod-front,
+#   prestalab-test-front), que es el nombre que usa el location /prestalab/ del proxy.
+# - No levanta su propio MySQL: el back entra a la red "db" y usa mysql-compartido con su
+#   usuario (DB_USERNAME y DB_PASSWORD del .env del ambiente) y su base (prestalab_test o prestalab_prod).
+# - El front se compila para vivir en /prestalab/: el proxy le quita ese prefijo antes de pasarle la petición.
+# PROYECTO lo pone el pipeline (prestalab-test o prestalab-prod).
+
+services:
+  mysql:
+    # En EC2 no se levanta (usa mysql-compartido); fuera de EC2 este archivo no se suma y el MySQL arranca normal.
+    profiles: ["local"]
+
+  back:
+    ports: !reset []
+    depends_on: !reset {}
+    environment:
+      DB_HOST: mysql-compartido
+    networks:
+      - default
+      - db
+
+  front:
+    build:
+      args:
+        VITE_BASE: /prestalab/
+        VITE_API_URL: /prestalab/api
+    ports: !reset []
+    networks:
+      default:
+      proxy:
+        aliases:
+          - ${PROYECTO:?Falta PROYECTO (lo pone el Jenkinsfile)}-front
+
+networks:
+  proxy:
+    external: true
+  db:
+    external: true
