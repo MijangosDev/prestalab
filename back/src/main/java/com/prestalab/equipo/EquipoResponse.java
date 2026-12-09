@@ -18,11 +18,15 @@ public record EquipoResponse(
         String fotoVersion) {
 
     public static EquipoResponse de(Equipo e) {
-        String version = e.getFoto() == null ? null : e.getFoto().substring(0, Math.min(8, e.getFoto().length()));
         return new EquipoResponse(e.getId(), e.getNumeroInventario(), e.getNombre(), e.getDescripcion(),
                 e.getEstado(),
                 new Referencia(e.getCategoria().getId(), e.getCategoria().getNombre()),
                 new Referencia(e.getLaboratorio().getId(), e.getLaboratorio().getNombre()),
-                version);
+                versionFoto(e.getFoto()));
+    }
+
+    /** Primeros 8 caracteres del nombre del archivo (cambia cada vez que se sube una foto). */
+    public static String versionFoto(String foto) {
+        return foto == null ? null : foto.substring(0, Math.min(8, foto.length()));
     }
 }
