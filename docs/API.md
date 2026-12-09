@@ -59,6 +59,7 @@ Todos los errores responden con el mismo JSON:
 | GET | `/equipos/{id}` | cualquiera | Detalle |
 | POST | `/equipos` | SUPERADMIN | `{numeroInventario, nombre, descripcion?, categoriaId, laboratorioId, estado?}` |
 | PUT | `/equipos/{id}` | SUPERADMIN | Igual que POST |
+| PUT | `/equipos/{id}/estado` | ENCARGADO, SUPERADMIN | `{estado}`. El encargado, solo en sus laboratorios y entre DISPONIBLE y MANTENIMIENTO |
 | DELETE | `/equipos/{id}` | SUPERADMIN | 409 si aparece en préstamos (se da de baja) |
 | PUT | `/equipos/{id}/foto` | SUPERADMIN | `multipart/form-data`, campo `archivo` (JPG, PNG o WEBP, máx. 5 MB) |
 | DELETE | `/equipos/{id}/foto` | SUPERADMIN | Quita la foto |

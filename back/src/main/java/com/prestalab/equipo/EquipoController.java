@@ -72,6 +72,14 @@ public class EquipoController {
         return service.actualizar(id, datos);
     }
 
+    /** Disponible ↔ mantenimiento (encargado de su laboratorio); baja solo el SuperAdmin. */
+    @PutMapping("/{id}/estado")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public EquipoResponse cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoEquipoRequest datos,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.cambiarEstado(id, datos.estado(), UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasRole('SUPERADMIN')")

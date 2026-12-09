@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Locale;
 
 import org.springframework.http.MediaType;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -19,6 +20,7 @@ import com.prestalab.comun.Textos;
 import com.prestalab.laboratorio.Laboratorio;
 import com.prestalab.laboratorio.LaboratorioRepository;
 import com.prestalab.prestamo.PrestamoRepository;
+import com.prestalab.usuario.Rol;
 
 @Service
 @Transactional
@@ -89,6 +91,29 @@ public class EquipoService {
         }
         e.setNumeroInventario(inventario);
         aplicar(e, datos);
+        return EquipoResponse.de(e);
+    }
+
+    /**
+     * Cambio rápido de estado. El encargado solo puede hacerlo en los equipos de
+     * sus laboratorios y solo entre DISPONIBLE y MANTENIMIENTO; dar de baja (o
+     * recuperar algo dado de baja) le toca al SuperAdmin.
+     */
+    public EquipoResponse cambiarEstado(Long id, EstadoEquipo nuevo, Long usuarioId, Rol rol) {
+        Equipo e = buscar(id);
+        if (rol != Rol.SUPERADMIN) {
+            boolean atiende = e.getLaboratorio().getEncargados().stream()
+                    .anyMatch(u -> u.getId().equals(usuarioId));
+            if (!atiende) {
+                throw new AccessDeniedException("El equipo no es de un laboratorio que atiendas");
+            }
+            if (nuevo == EstadoEquipo.BAJA || e.getEstado() == EstadoEquipo.BAJA) {
+                throw new AccessDeniedException("Solo el administrador puede dar de baja un equipo o recuperarlo");
+            }
+        }
+        if (nuevo != e.getEstado()) {
+            cambiarEstado(e, nuevo);
+        }
         return EquipoResponse.de(e);
     }
 

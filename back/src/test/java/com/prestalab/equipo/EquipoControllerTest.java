@@ -116,6 +116,38 @@ class EquipoControllerTest extends PruebaIntegracion {
                 .andExpect(status().isNoContent());
     }
 
+    @Test
+    void elEncargadoPoneEnMantenimientoLosEquiposDeSuLaboratorio() throws Exception {
+        Equipo e = guardar("D-1", "Osciloscopio", EstadoEquipo.DISPONIBLE);
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(encargado))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"MANTENIMIENTO\"}"))
+                .andExpect(status().isForbidden());
+
+        labRedes.getEncargados().add(encargado);
+        laboratorios.save(labRedes);
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(encargado))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"MANTENIMIENTO\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("MANTENIMIENTO"));
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(encargado))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"BAJA\"}"))
+                .andExpect(status().isForbidden());
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(admin))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"BAJA\"}"))
+                .andExpect(jsonPath("$.estado").value("BAJA"));
+    }
+
+    @Test
+    void nadieCambiaAManoUnEquipoPrestado() throws Exception {
+        Equipo e = guardar("D-2", "Laptop", EstadoEquipo.PRESTADO);
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(admin))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"DISPONIBLE\"}"))
+                .andExpect(status().isConflict());
+        mvc.perform(put("/api/equipos/" + e.getId() + "/estado").header("Authorization", bearer(alumno))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"estado\":\"DISPONIBLE\"}"))
+                .andExpect(status().isForbidden());
+    }
+
     private String json(String inventario, String nombre, String estado) {
         String campoEstado = estado == null ? "" : ",\"estado\":\"" + estado + "\"";
         return "{\"numeroInventario\":\"%s\",\"nombre\":\"%s\",\"categoriaId\":%d,\"laboratorioId\":%d%s}"
