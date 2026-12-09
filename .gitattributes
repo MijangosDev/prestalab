@@ -1,0 +1,17 @@
+# Normaliza fines de línea a LF en el repositorio
+* text=auto eol=lf
+
+# Scripts que se ejecutan en Linux (Docker / Jenkins): siempre LF
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripts de Windows
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Binarios
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.jar  binary
