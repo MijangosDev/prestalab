@@ -72,7 +72,11 @@ Estados del equipo: `DISPONIBLE`, `PRESTADO`, `MANTENIMIENTO`, `BAJA`.
 ## 7. Seguridad (cláusula 1 de la rúbrica)
 
 - Inicio de sesión con correo y contraseña; contraseñas con **BCrypt**.
-- **JWT** en cada petición; expiración del token.
+- **JWT** en cada petición (firmado con HS256, con emisor y expiración).
+- Bloqueo temporal (15 min) tras **5 intentos fallidos** de inicio de sesión.
+- Mismo mensaje si el correo no existe o la contraseña es incorrecta.
+- **SuperAdmin inicial** creado al arrancar desde variables de entorno.
+- Errores en un formato JSON único, sin exponer detalles internos.
 - Validación de **roles y permisos** en el back (`@PreAuthorize`) y rutas protegidas en el front.
 - **Validación de datos** en el back (Bean Validation) y en los formularios del front.
 - Secretos (`JWT_SECRET`, contraseñas) solo por variables de entorno.
