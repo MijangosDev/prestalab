@@ -4,6 +4,7 @@ import RutaProtegida from './componentes/RutaProtegida.jsx'
 import Cargando from './componentes/Cargando.jsx'
 import Categorias from './paginas/admin/Categorias.jsx'
 import Laboratorios from './paginas/admin/Laboratorios.jsx'
+import Usuarios from './paginas/admin/Usuarios.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
 import Proximamente from './paginas/Proximamente.jsx'
@@ -23,6 +24,7 @@ function Inicio() {
 const PAGINAS = {
   '/admin/laboratorios': Laboratorios,
   '/admin/categorias': Categorias,
+  '/admin/usuarios': Usuarios,
 }
 
 /** Rutas de un rol: una por cada opción de su menú. */

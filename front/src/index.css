@@ -419,6 +419,17 @@ textarea.entrada {
   color: var(--peligro);
 }
 
+/* Roles */
+.insignia-SUPERADMIN {
+  background: var(--primario-100);
+  color: var(--primario-800);
+}
+
+.insignia-ENCARGADO {
+  background: var(--info-fondo);
+  color: var(--info);
+}
+
 /* ---------------------------------------------------------------- Tablas */
 
 .tabla-contenedor {
