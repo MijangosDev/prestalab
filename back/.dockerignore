@@ -1,0 +1,7 @@
+target/
+datos/
+.idea/
+*.iml
+.env
+.env.*
+HELP.md
