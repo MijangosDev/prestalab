@@ -4,6 +4,7 @@ import RutaProtegida from './componentes/RutaProtegida.jsx'
 import Cargando from './componentes/Cargando.jsx'
 import Categorias from './paginas/admin/Categorias.jsx'
 import Equipos from './paginas/admin/Equipos.jsx'
+import Prestamos from './paginas/admin/Prestamos.jsx'
 import Laboratorios from './paginas/admin/Laboratorios.jsx'
 import Usuarios from './paginas/admin/Usuarios.jsx'
 import Login from './paginas/Login.jsx'
@@ -33,6 +34,7 @@ const PAGINAS = {
   '/admin/laboratorios': Laboratorios,
   '/admin/categorias': Categorias,
   '/admin/usuarios': Usuarios,
+  '/admin/prestamos': Prestamos,
 }
 
 /** Rutas de un rol: una por cada opción de su menú. */

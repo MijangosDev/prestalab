@@ -879,6 +879,116 @@ select.entrada {
   height: 56px;
 }
 
+/* ---------------------------------------------------------------- Préstamos */
+
+.sin-cortes {
+  white-space: nowrap;
+}
+
+.estado-prestamo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.atrasado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  color: var(--peligro);
+  white-space: nowrap;
+}
+
+.atrasado svg {
+  width: 14px;
+  height: 14px;
+}
+
+.detalle-prestamo {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.detalle-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.datos .completo {
+  grid-column: 1 / -1;
+}
+
+.datos dt {
+  margin-bottom: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.datos dd {
+  display: grid;
+  margin: 0;
+  color: var(--gris-900);
+  overflow-wrap: anywhere;
+}
+
+.detalle-subtitulo {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.lista-equipos {
+  display: grid;
+  gap: 0.75rem;
+  margin: -0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-equipos .celda-principal > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.devolucion {
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.devolucion-BUENO {
+  color: var(--exito);
+}
+
+.devolucion-DANADO {
+  color: var(--aviso);
+}
+
+.devolucion-PERDIDO {
+  color: var(--peligro);
+}
+
+@media (max-width: 600px) {
+  .datos {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------------------------------------------------------------- Modal */
 
 .modal {
