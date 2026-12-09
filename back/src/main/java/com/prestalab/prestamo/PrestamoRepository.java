@@ -19,4 +19,12 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
     List<Prestamo> findByEstadoAndFechaDevolucionLimiteBefore(EstadoPrestamo estado, Instant ahora);
 
     long countByEstado(EstadoPrestamo estado);
+
+    boolean existsByLaboratorioId(Long laboratorioId);
+
+    /** Si el equipo aparece en algún préstamo (para no borrar historial). */
+    boolean existsByEquipos_Equipo_Id(Long equipoId);
+
+    /** Si el usuario pidió o atendió algún préstamo (para no borrar historial). */
+    boolean existsBySolicitanteIdOrAtendidoPorId(Long solicitanteId, Long atendidoPorId);
 }

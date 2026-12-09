@@ -8,6 +8,9 @@ back/target/
 *.class
 *.log
 
+# Archivos subidos en local (fotos de equipos)
+back/datos/
+
 # Node / Vite
 node_modules/
 front/dist/

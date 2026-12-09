@@ -17,6 +17,7 @@ docs/    Documentación del proyecto
 ## Documentación
 
 - [Alcance del proyecto](docs/ALCANCE.md)
+- [API REST](docs/API.md)
 
 ## Ramas
 
