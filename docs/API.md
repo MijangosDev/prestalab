@@ -67,6 +67,32 @@ Todos los errores responden con el mismo JSON:
 Estados de equipo: `DISPONIBLE`, `PRESTADO`, `MANTENIMIENTO`, `BAJA`. `PRESTADO` solo lo asigna
 el flujo de préstamos.
 
+## Préstamos
+
+| Método | Ruta | Quién | Descripción |
+|---|---|---|---|
+| POST | `/prestamos` | SOLICITANTE | `{equipoIds[], fechaDevolucionLimite, motivo?}` |
+| GET | `/prestamos/mios` | SOLICITANTE | Sus préstamos, del más reciente al más antiguo |
+| PUT | `/prestamos/{id}/cancelar` | SOLICITANTE | Solo los suyos, mientras estén solicitados o aprobados |
+| GET | `/prestamos/bandeja?estado=...` | ENCARGADO, SUPERADMIN | Por atender (sin `estado`: los abiertos). El encargado solo ve sus laboratorios |
+| PUT | `/prestamos/{id}/aprobar` | ENCARGADO, SUPERADMIN | SOLICITADO → APROBADO |
+| PUT | `/prestamos/{id}/rechazar` | ENCARGADO, SUPERADMIN | `{motivo}`: SOLICITADO o APROBADO → RECHAZADO |
+| PUT | `/prestamos/{id}/entregar` | ENCARGADO, SUPERADMIN | APROBADO → ENTREGADO; los equipos pasan a PRESTADO |
+| PUT | `/prestamos/{id}/devolver` | ENCARGADO, SUPERADMIN | `{equipos:[{equipoId, estado}], observaciones?}`: ENTREGADO o VENCIDO → DEVUELTO |
+| GET | `/prestamos?estado&laboratorioId` | SUPERADMIN | Historial completo |
+| GET | `/prestamos/{id}` | dueño, encargado del laboratorio o SUPERADMIN | Detalle |
+
+Reglas:
+- De 1 a 5 equipos, todos del mismo laboratorio, disponibles y sin apartar en otro préstamo aprobado.
+- Devolución entre 30 minutos y 14 días después de pedir.
+- Máximo 3 préstamos abiertos por persona. No se puede pedir con una sanción vigente ni con un
+  préstamo vencido.
+- Al devolver, cada equipo regresa `BUENO` (vuelve a DISPONIBLE), `DANADO` (pasa a MANTENIMIENTO)
+  o `PERDIDO` (pasa a BAJA).
+- `atrasado` en la respuesta indica que se pasó (o se está pasando) de la fecha límite.
+- Cada 5 minutos, lo entregado que pasó su fecha límite pasa a VENCIDO, y lo solicitado o aprobado
+  que nunca se entregó se cancela.
+
 ## Usuarios (solo SUPERADMIN)
 
 | Método | Ruta | Descripción |
