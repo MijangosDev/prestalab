@@ -6,7 +6,7 @@ export const ROLES = {
   SOLICITANTE: 'Alumno o docente',
 }
 
-/** Menú de cada rol: las rutas se agregan en las partes del front de cada rol. */
+/** Menú de cada rol; cada ruta tiene su pantalla en App.jsx. */
 export const MENU = {
   SUPERADMIN: [
     { ruta: '/admin', texto: 'Tablero', icono: Gauge, exacta: true },

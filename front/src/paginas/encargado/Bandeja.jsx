@@ -14,7 +14,7 @@ import Vacio from '../../componentes/Vacio.jsx'
 import { useAvisar } from '../../componentes/notificaciones.js'
 import { useDatos } from '../../hooks/useDatos.js'
 import { ESTADOS_DEVOLUCION, fechaHora } from '../../utilidades/formato.js'
-import './bandeja.css'
+import '../prestamos.css'
 
 const PESTANAS = [
   { clave: 'SOLICITADO', texto: 'Por aprobar', vacio: 'No hay solicitudes nuevas.' },

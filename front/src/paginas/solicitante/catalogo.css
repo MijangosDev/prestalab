@@ -1,0 +1,201 @@
+/* Catálogo del alumno o docente: rejilla de equipo + panel de solicitud. */
+
+.catalogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.rejilla-equipos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-equipo {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.85rem;
+  padding: 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta-equipo:hover {
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-equipo.elegido {
+  border-color: var(--primario-600);
+  box-shadow: 0 0 0 1px var(--primario-600);
+}
+
+.equipo-foto {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio);
+  background: var(--gris-100);
+  overflow: hidden;
+}
+
+.equipo-foto img,
+.equipo-foto .miniatura {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.equipo-foto .miniatura svg {
+  width: 40px;
+  height: 40px;
+}
+
+.equipo-cuerpo {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0 0.25rem;
+}
+
+.equipo-cuerpo h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--gris-900);
+}
+
+.equipo-categoria {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--primario-700);
+}
+
+.equipo-descripcion {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--gris-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tarjeta-equipo > .boton {
+  margin: 0 0.25rem;
+  white-space: normal;
+}
+
+.boton-elegido {
+  border: 1px solid var(--primario-200);
+  background: var(--primario-50);
+  color: var(--primario-800);
+}
+
+.boton-elegido:hover:not(:disabled) {
+  background: var(--primario-100);
+}
+
+/* Panel de solicitud */
+
+.solicitud {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.15rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  background: var(--superficie);
+}
+
+.solicitud h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.solicitud h2 svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primario-700);
+}
+
+.solicitud h2 .contador {
+  margin-left: auto;
+}
+
+.solicitud p {
+  margin: 0;
+}
+
+.solicitud-lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solicitud-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.solicitud-nombre {
+  flex: 1;
+  min-width: 0;
+}
+
+.solicitud-lista .miniatura {
+  width: 34px;
+  height: 34px;
+}
+
+.solicitud-resumen {
+  margin: 0.35rem 0 0;
+  padding-left: 1.2rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .catalogo {
+    grid-template-columns: 1fr;
+  }
+
+  /* En celular la solicitud aparece arriba, fija, solo cuando ya tiene equipo */
+  .solicitud {
+    order: -1;
+    position: static;
+  }
+
+  .solicitud.con-equipo {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 0.5rem);
+    z-index: 5;
+    box-shadow: var(--sombra-lg);
+  }
+
+  .solicitud:not(.con-equipo) {
+    display: none;
+  }
+
+  .rejilla-equipos {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}

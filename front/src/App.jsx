@@ -10,9 +10,11 @@ import Usuarios from './paginas/admin/Usuarios.jsx'
 import Bandeja from './paginas/encargado/Bandeja.jsx'
 import EquiposEncargado from './paginas/encargado/Equipos.jsx'
 import Sanciones from './paginas/encargado/Sanciones.jsx'
+import Catalogo from './paginas/solicitante/Catalogo.jsx'
+import MisPrestamos from './paginas/solicitante/MisPrestamos.jsx'
+import MisSanciones from './paginas/solicitante/MisSanciones.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
-import Proximamente from './paginas/Proximamente.jsx'
 import Tablero from './paginas/Tablero.jsx'
 import { useSesion } from './sesion/contexto.js'
 import { MENU, rutaInicio } from './sesion/roles.js'
@@ -34,7 +36,7 @@ function TableroEncargado() {
   return <Tablero titulo="Tablero" descripcion="Cómo va el préstamo de equipo en tus laboratorios." />
 }
 
-/** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
+/** Pantalla de cada opción del menú. */
 const PAGINAS = {
   '/admin': TableroAdmin,
   '/admin/equipos': Equipos,
@@ -46,6 +48,9 @@ const PAGINAS = {
   '/encargado/bandeja': Bandeja,
   '/encargado/equipos': EquiposEncargado,
   '/encargado/sanciones': Sanciones,
+  '/catalogo': Catalogo,
+  '/mis-prestamos': MisPrestamos,
+  '/mis-sanciones': MisSanciones,
 }
 
 /** Rutas de un rol: una por cada opción de su menú. */
@@ -55,9 +60,9 @@ function rutasDe(rol) {
     children: [
       {
         element: <Estructura />,
-        children: MENU[rol].map(({ ruta, texto }) => {
+        children: MENU[rol].map(({ ruta }) => {
           const Pagina = PAGINAS[ruta]
-          return { path: ruta, element: Pagina ? <Pagina /> : <Proximamente titulo={texto} /> }
+          return { path: ruta, element: <Pagina /> }
         }),
       },
     ],
