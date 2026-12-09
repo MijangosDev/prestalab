@@ -163,7 +163,10 @@ function Contenido({ categoria, alCerrar, alGuardar }) {
       <Campo etiqueta="Nombre" error={errores.nombre}>
         {(p) => (
           <input {...p} className="entrada" maxLength={80} value={datos.nombre} autoFocus
-            onChange={(e) => setDatos({ ...datos, nombre: e.target.value })} />
+            onChange={(e) => {
+              setDatos({ ...datos, nombre: e.target.value })
+              setErrores({ ...errores, nombre: undefined })
+            }} />
         )}
       </Campo>
       <Campo etiqueta="Descripción (opcional)" error={errores.descripcion}>
