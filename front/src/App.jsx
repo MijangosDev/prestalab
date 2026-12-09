@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import Estructura from './componentes/Estructura.jsx'
 import RutaProtegida from './componentes/RutaProtegida.jsx'
 import Cargando from './componentes/Cargando.jsx'
+import Categorias from './paginas/admin/Categorias.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
 import Proximamente from './paginas/Proximamente.jsx'
@@ -17,17 +18,22 @@ function Inicio() {
   return <Navigate to={usuario ? rutaInicio(usuario.rol) : '/login'} replace />
 }
 
-/** Rutas de un rol: por ahora, una pantalla provisional por cada opción del menú. */
+/** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
+const PAGINAS = {
+  '/admin/categorias': Categorias,
+}
+
+/** Rutas de un rol: una por cada opción de su menú. */
 function rutasDe(rol) {
   return {
     element: <RutaProtegida roles={[rol]} />,
     children: [
       {
         element: <Estructura />,
-        children: MENU[rol].map(({ ruta, texto }) => ({
-          path: ruta,
-          element: <Proximamente titulo={texto} />,
-        })),
+        children: MENU[rol].map(({ ruta, texto }) => {
+          const Pagina = PAGINAS[ruta]
+          return { path: ruta, element: Pagina ? <Pagina /> : <Proximamente titulo={texto} /> }
+        }),
       },
     ],
   }

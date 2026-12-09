@@ -746,6 +746,15 @@ select.entrada {
   border-radius: var(--radio);
 }
 
+.formulario-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
 .formulario-columnas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
