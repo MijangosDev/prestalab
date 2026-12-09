@@ -5,6 +5,9 @@ import java.time.Instant;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -161,6 +164,41 @@ public class PrestamoService {
         p.setFechaEntrega(ahora);
         if (p.getAtendidoPor() == null) {
             p.setAtendidoPor(usuarios.getReferenceById(usuarioId));
+        }
+        return respuesta(p);
+    }
+
+    /**
+     * Registra la devolución con el estado de cada equipo:
+     * BUENO vuelve a DISPONIBLE, DANADO pasa a MANTENIMIENTO y PERDIDO a BAJA.
+     */
+    public PrestamoResponse devolver(Long id, DevolucionRequest datos, Long usuarioId, Rol rol) {
+        Prestamo p = buscarParaAtender(id, usuarioId, rol);
+        exigirEstado(p, EnumSet.of(EstadoPrestamo.ENTREGADO, EstadoPrestamo.VENCIDO), "registrar la devolución de");
+
+        Map<Long, EstadoDevolucion> estados = datos.equipos().stream()
+                .collect(Collectors.toMap(DevolucionRequest.EquipoDevuelto::equipoId,
+                        DevolucionRequest.EquipoDevuelto::estado, (a, b) -> b));
+        Map<Long, PrestamoEquipo> delPrestamo = p.getEquipos().stream()
+                .collect(Collectors.toMap(pe -> pe.getEquipo().getId(), Function.identity()));
+        if (!estados.keySet().equals(delPrestamo.keySet()) || estados.size() != datos.equipos().size()) {
+            throw new SolicitudInvalidaException("Indica el estado de cada equipo del préstamo, una sola vez");
+        }
+
+        delPrestamo.forEach((equipoId, pe) -> {
+            EstadoDevolucion estado = estados.get(equipoId);
+            pe.setEstadoDevolucion(estado);
+            pe.getEquipo().setEstado(switch (estado) {
+                case BUENO -> EstadoEquipo.DISPONIBLE;
+                case DANADO -> EstadoEquipo.MANTENIMIENTO;
+                case PERDIDO -> EstadoEquipo.BAJA;
+            });
+        });
+        p.setEstado(EstadoPrestamo.DEVUELTO);
+        p.setFechaDevolucion(reloj.instant());
+        String observaciones = Textos.limpioONull(datos.observaciones());
+        if (observaciones != null) {
+            p.setObservaciones(observaciones);
         }
         return respuesta(p);
     }

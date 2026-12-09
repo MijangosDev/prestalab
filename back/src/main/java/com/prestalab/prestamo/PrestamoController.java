@@ -80,6 +80,13 @@ public class PrestamoController {
         return service.entregar(id, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
     }
 
+    @PutMapping("/{id}/devolver")
+    @PreAuthorize("hasAnyRole('ENCARGADO', 'SUPERADMIN')")
+    public PrestamoResponse devolver(@PathVariable Long id, @Valid @RequestBody DevolucionRequest datos,
+            @AuthenticationPrincipal Jwt jwt) {
+        return service.devolver(id, datos, UsuarioActual.id(jwt), UsuarioActual.rol(jwt));
+    }
+
     // ---------------------------------------------------------------- Consulta
 
     @GetMapping("/{id}")
