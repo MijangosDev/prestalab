@@ -1,0 +1,22 @@
+package com.prestalab.prestamo;
+
+import java.time.Instant;
+import java.util.Collection;
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
+
+    /** "Mis préstamos" del solicitante. */
+    List<Prestamo> findBySolicitanteIdOrderByFechaSolicitudDesc(Long solicitanteId);
+
+    /** Bandeja del encargado: préstamos de sus laboratorios en ciertos estados. */
+    List<Prestamo> findByLaboratorioIdInAndEstadoInOrderByFechaSolicitudAsc(
+            Collection<Long> laboratorioIds, Collection<EstadoPrestamo> estados);
+
+    /** Préstamos entregados cuya fecha límite ya pasó (para marcarlos VENCIDO). */
+    List<Prestamo> findByEstadoAndFechaDevolucionLimiteBefore(EstadoPrestamo estado, Instant ahora);
+
+    long countByEstado(EstadoPrestamo estado);
+}
