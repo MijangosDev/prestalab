@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import com.prestalab.auth.DemasiadosIntentosException;
+
 /** Convierte las excepciones en respuestas JSON con el formato {@link ErrorRespuesta}. */
 @RestControllerAdvice
 public class ManejadorErrores {
@@ -47,6 +49,11 @@ public class ManejadorErrores {
     @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
     ResponseEntity<ErrorRespuesta> credenciales(RuntimeException ex) {
         return error(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(DemasiadosIntentosException.class)
+    ResponseEntity<ErrorRespuesta> demasiadosIntentos(DemasiadosIntentosException ex) {
+        return error(HttpStatus.TOO_MANY_REQUESTS, ex.getMessage());
     }
 
     @ExceptionHandler(AccessDeniedException.class)
