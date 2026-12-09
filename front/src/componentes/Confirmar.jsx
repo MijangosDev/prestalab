@@ -1,7 +1,7 @@
 import Modal from './Modal.jsx'
 
 /** Pide confirmación antes de una acción que no se puede deshacer. */
-export default function Confirmar({ abierto, titulo, mensaje, textoAccion = 'Confirmar', peligro = false, ocupado = false, alConfirmar, alCancelar }) {
+export default function Confirmar({ abierto, titulo, mensaje, textoAccion = 'Confirmar', textoCancelar = 'Cancelar', peligro = false, ocupado = false, alConfirmar, alCancelar }) {
   return (
     <Modal
       abierto={abierto}
@@ -11,7 +11,7 @@ export default function Confirmar({ abierto, titulo, mensaje, textoAccion = 'Con
       pie={
         <>
           <button type="button" className="boton boton-secundario" onClick={alCancelar} disabled={ocupado}>
-            Cancelar
+            {textoCancelar}
           </button>
           <button
             type="button"
