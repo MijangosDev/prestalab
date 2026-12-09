@@ -4,19 +4,12 @@ import { api } from '../../api/cliente.js'
 import Confirmar from '../../componentes/Confirmar.jsx'
 import EstadoCarga from '../../componentes/EstadoCarga.jsx'
 import FormularioSancion from '../../componentes/FormularioSancion.jsx'
-import Insignia from '../../componentes/Insignia.jsx'
+import EstadoSancion from '../../componentes/EstadoSancion.jsx'
 import Modal from '../../componentes/Modal.jsx'
 import Vacio from '../../componentes/Vacio.jsx'
 import { useAvisar } from '../../componentes/notificaciones.js'
 import { useDatos } from '../../hooks/useDatos.js'
 import { TIPOS_SANCION, fecha } from '../../utilidades/formato.js'
-
-/** Estado legible de una sanción: vigente, levantada antes de tiempo o cumplida. */
-export function EstadoSancion({ sancion }) {
-  if (sancion.vigente) return <Insignia estado="VENCIDO">Vigente</Insignia>
-  if (!sancion.activa) return <Insignia estado="CANCELADO">Levantada</Insignia>
-  return <Insignia estado="DEVUELTO">Cumplida</Insignia>
-}
 
 export default function Sanciones() {
   const avisar = useAvisar()
