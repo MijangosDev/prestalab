@@ -9,6 +9,7 @@ import Usuarios from './paginas/admin/Usuarios.jsx'
 import Login from './paginas/Login.jsx'
 import NoEncontrada from './paginas/NoEncontrada.jsx'
 import Proximamente from './paginas/Proximamente.jsx'
+import Tablero from './paginas/Tablero.jsx'
 import { useSesion } from './sesion/contexto.js'
 import { MENU, rutaInicio } from './sesion/roles.js'
 
@@ -21,8 +22,13 @@ function Inicio() {
   return <Navigate to={usuario ? rutaInicio(usuario.rol) : '/login'} replace />
 }
 
+function TableroAdmin() {
+  return <Tablero titulo="Tablero" descripcion="Cómo va el préstamo de equipo en todos los laboratorios." />
+}
+
 /** Pantalla de cada opción del menú; las que faltan muestran "en construcción". */
 const PAGINAS = {
+  '/admin': TableroAdmin,
   '/admin/equipos': Equipos,
   '/admin/laboratorios': Laboratorios,
   '/admin/categorias': Categorias,
