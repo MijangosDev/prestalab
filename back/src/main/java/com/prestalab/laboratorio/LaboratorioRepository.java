@@ -10,6 +10,8 @@ public interface LaboratorioRepository extends JpaRepository<Laboratorio, Long> 
 
     boolean existsByNombreIgnoreCaseAndIdNot(String nombre, Long id);
 
+    List<Laboratorio> findAllByOrderByNombreAsc();
+
     List<Laboratorio> findByActivoTrueOrderByNombreAsc();
 
     /** Laboratorios que atiende un encargado. */
