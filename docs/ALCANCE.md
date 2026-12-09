@@ -65,9 +65,9 @@ Estados del equipo: `DISPONIBLE`, `PRESTADO`, `MANTENIMIENTO`, `BAJA`.
 | `laboratorio_encargado` | laboratorio_id, usuario_id |
 | `categoria` | id, nombre, descripción, activo |
 | `equipo` | id, numero_inventario, nombre, descripción, foto, estado, categoria_id, laboratorio_id |
-| `prestamo` | id, solicitante_id, laboratorio_id, estado, fecha_solicitud, fecha_devolucion_limite, fecha_entrega, fecha_devolucion, atendido_por, observaciones |
-| `prestamo_equipo` | prestamo_id, equipo_id, estado_devolucion |
-| `sancion` | id, usuario_id, prestamo_id, tipo, motivo, fecha_inicio, fecha_fin, activa |
+| `prestamo` | id, solicitante_id, laboratorio_id, estado, fecha_solicitud, fecha_devolucion_limite, fecha_entrega, fecha_devolucion, atendido_por, motivo, observaciones |
+| `prestamo_equipo` | id, prestamo_id, equipo_id, estado_devolucion (BUENO, DANADO, PERDIDO) |
+| `sancion` | id, usuario_id, prestamo_id, tipo, motivo, fecha_inicio, fecha_fin, activa, registrada_por |
 
 ## 7. Seguridad (cláusula 1 de la rúbrica)
 
