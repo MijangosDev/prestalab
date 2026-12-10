@@ -1,4 +1,4 @@
-import { CalendarClock, Eye, EyeOff, LogIn, PackageCheck, ShieldCheck } from 'lucide-react'
+import { Eye, EyeOff, LogIn } from 'lucide-react'
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import Alerta from '../componentes/Alerta.jsx'
@@ -65,28 +65,6 @@ export default function Login() {
 
   return (
     <div className="login">
-      <aside className="login-marca">
-        <div className="login-marca-contenido">
-          <div className="marca">
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
-            PrestaLab
-          </div>
-          <h1>El equipo del laboratorio, a un clic.</h1>
-          <p>Solicita, aprueba y da seguimiento a los préstamos de laptops, proyectores y kits sin libretas ni filas.</p>
-          <ul className="login-beneficios">
-            <li>
-              <PackageCheck aria-hidden="true" /> Consulta qué equipo está disponible antes de ir
-            </li>
-            <li>
-              <CalendarClock aria-hidden="true" /> Recibe tus fechas de devolución a la mano
-            </li>
-            <li>
-              <ShieldCheck aria-hidden="true" /> Cada préstamo queda registrado
-            </li>
-          </ul>
-        </div>
-      </aside>
-
       <main className="login-formulario">
         <div className="login-caja">
           <div className="marca login-marca-movil">
